@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}노쇼 처리{% endblock %}
+{% block content %}
+<h1>노쇼 감지 및 경고 처리</h1>
+{% if not pending %}
+<div class="empty">현재 경고 대기 중인 노쇼가 없습니다</div>
+{% else %}
+<table>
+  <tr><th>예약자</th><th>학번</th><th>룸</th><th>예약 시작</th><th>노쇼 감지 시각</th><th>처리</th></tr>
+  {% for r in pending %}
+  <tr>
+    <td>{{ r.student.name }}</td>
+    <td>{{ r.student.student_no }}</td>
+    <td>{{ r.room.name }}</td>
+    <td>{{ r.start_time.strftime('%Y-%m-%d %H:%M') }}</td>
+    <td>{{ r.noshow_detected_at.strftime('%Y-%m-%d %H:%M:%S') }}</td>
+    <td>
+      <form class="inline" method="post" action="/noshow/{{ r.id }}/warn">
+        <button class="btn" type="submit">경고 발송</button>
+      </form>
+    </td>
+  </tr>
+  {% endfor %}
+</table>
+{% endif %}
+{% endblock %}

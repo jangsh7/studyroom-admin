@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head><meta charset="UTF-8"><title>관리자 로그인</title>
+<style>
+  body { font-family: -apple-system, "Malgun Gothic", sans-serif; background: #f5f6fa; display: flex; height: 100vh; align-items: center; justify-content: center; }
+  .box { background: #fff; padding: 32px; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); width: 320px; }
+  h1 { font-size: 18px; margin-top: 0; }
+  input { width: 100%; padding: 8px; margin: 6px 0 14px; box-sizing: border-box; border: 1px solid #d1d5db; border-radius: 4px; }
+  button { width: 100%; padding: 10px; background: #1f2a5c; color: #fff; border: none; border-radius: 4px; cursor: pointer; }
+  .error { color: #dc2626; font-size: 13px; }
+</style>
+</head>
+<body>
+<div class="box">
+  <h1>스터디룸 관리자 로그인</h1>
+  {% if error %}<p class="error">{{ error }}</p>{% endif %}
+  <form method="post" action="/login">
+    <label>아이디</label>
+    <input type="text" name="username" required>
+    <label>비밀번호</label>
+    <input type="password" name="password" required>
+    <button type="submit">로그인</button>
+  </form>
+</div>
+</body>
+</html>

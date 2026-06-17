@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}위반 이력 확인{% endblock %}
+{% block content %}
+<h1>위반 이력 확인</h1>
+
+{% if not entries %}
+<div class="empty">위반 이력이 있는 학생이 없습니다</div>
+{% else %}
+<table>
+  <tr><th>이름</th><th>학번</th><th>상태</th><th>누적 경고</th><th></th></tr>
+  {% for e in entries %}
+  <tr>
+    <td>{{ e.student.name }}</td>
+    <td>{{ e.student.student_no }}</td>
+    <td><span class="badge {{ e.student.status }}">{{ e.student.status }}</span></td>
+    <td>{{ e.warning_count }}회 (제한 기준: {{ threshold }}회)</td>
+    <td><a href="/students/{{ e.student.id }}/violations">상세 보기</a></td>
+  </tr>
+  {% endfor %}
+</table>
+{% endif %}
+{% endblock %}

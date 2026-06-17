@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}예약 현황{% endblock %}
+{% block content %}
+<h1>예약·이용 현황 조회</h1>
+<form method="get" action="/dashboard" style="margin-bottom:16px;">
+  <label>날짜: <input type="date" name="date" value="{{ selected_date }}"></label>
+  <label>룸:
+    <select name="room_id">
+      <option value="">전체</option>
+      {% for room in rooms %}
+      <option value="{{ room.id }}" {% if selected_room_id == room.id %}selected{% endif %}>{{ room.name }}</option>
+      {% endfor %}
+    </select>
+  </label>
+  <button class="btn" type="submit">조회</button>
+</form>
+
+{% if no_reservations %}
+<div class="empty">예약 없음</div>
+{% else %}
+<table>
+  <tr><th>예약자</th><th>학번</th><th>룸</th><th>시작</th><th>종료</th><th>체크인</th><th>상태</th></tr>
+  {% for r in reservations %}
+  <tr>
+    <td><a href="/students/{{ r.student.id }}/violations">{{ r.student.name }}</a></td>
+    <td>{{ r.student.student_no }}</td>
+    <td>{{ r.room.name }}</td>
+    <td>{{ r.start_time.strftime('%H:%M') }}</td>
+    <td>{{ r.end_time.strftime('%H:%M') }}</td>
+    <td>{{ "O" if r.checked_in else "X" }}</td>
+    <td><span class="badge {{ r.status }}">{{ r.status }}</span></td>
+  </tr>
+  {% endfor %}
+</table>
+{% endif %}
+{% endblock %}

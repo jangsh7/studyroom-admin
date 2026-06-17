@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block title %}이의 신청{% endblock %}
+{% block content %}
+<h1>이의 신청 처리</h1>
+{% if not appeals %}
+<div class="empty">이의 신청 내역이 없습니다</div>
+{% else %}
+<table>
+  <tr><th>학생</th><th>위반 사유</th><th>이의 내용</th><th>제출일</th><th>기한</th><th>상태</th><th></th></tr>
+  {% for a in appeals %}
+  <tr>
+    <td>{{ a.student.name }} ({{ a.student.student_no }})</td>
+    <td>{{ a.violation.reason }}</td>
+    <td>{{ a.content }}</td>
+    <td>{{ a.submitted_at.strftime('%Y-%m-%d') }}</td>
+    <td>{{ a.deadline.strftime('%Y-%m-%d') }}</td>
+    <td><span class="badge {{ a.status }}">{{ a.status }}</span></td>
+    <td>
+      {% if a.status == "PENDING" %}
+      <form class="inline" method="post" action="/appeals/{{ a.id }}/decide">
+        <input type="hidden" name="decision" value="approve">
+        <button class="btn" type="submit">승인(철회)</button>
+      </form>
+      <form class="inline" method="post" action="/appeals/{{ a.id }}/decide">
+        <input type="hidden" name="decision" value="reject">
+        <button class="btn" type="submit" style="background:#6b7280;">반려(유지)</button>
+      </form>
+      {% endif %}
+    </td>
+  </tr>
+  {% endfor %}
+</table>
+{% endif %}
+{% endblock %}

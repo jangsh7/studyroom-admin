@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}위반 이력{% endblock %}
+{% block content %}
+<h1>위반 이력 — {{ student.name }} ({{ student.student_no }})</h1>
+<p>현재 상태: <span class="badge {{ student.status }}">{{ student.status }}</span> &nbsp;|&nbsp; 누적 경고: {{ warning_count }}회 (제한 기준: {{ threshold }}회)</p>
+{% if error %}<p class="error">{{ error }}</p>{% endif %}
+
+{% if not violations %}
+<div class="empty">위반 이력이 없습니다</div>
+{% else %}
+<table>
+  <tr><th>일시</th><th>유형</th><th>사유</th><th>처리자</th></tr>
+  {% for v in violations %}
+  <tr>
+    <td>{{ v.created_at.strftime('%Y-%m-%d %H:%M:%S') }}</td>
+    <td>{{ v.type }}</td>
+    <td>{{ v.reason }}</td>
+    <td>{{ v.created_by }}</td>
+  </tr>
+  {% endfor %}
+</table>
+{% endif %}
+
+<form method="post" action="/students/{{ student.id }}/restrict" style="margin-top:16px;">
+  <button class="btn" type="submit">이용 제한 적용</button>
+</form>
+{% endblock %}

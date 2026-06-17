@@ -1,0 +1,19 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+
+# Local DB / runtime data
+studyroom.db
+*.db
+server.log
+external_notification_inbox.jsonl
+
+# Secrets / local-only
+cookies.txt
+.env
+
+# Editor
+.vscode/
+.idea/
